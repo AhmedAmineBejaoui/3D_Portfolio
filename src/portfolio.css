@@ -133,12 +133,36 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4
 .graph-stage canvas { cursor: grab; }
 .graph-stage canvas:active { cursor: grabbing; }
 .graph-stage > div[style] { touch-action: pan-y !important; }
-.graph-fallback { display: grid; height: 100%; place-items: center; }
-.graph-fallback span {
-  width: 5.5rem;
+.graph-fallback { display: grid; height: 100%; place-items: center; perspective: 25rem; }
+.graph-cube {
+  position: relative;
+  width: 5.6rem;
   aspect-ratio: 1;
-  background: conic-gradient(from 28deg, #91e7d5, #295269, #78a9fa, #bef8dd, #91e7d5);
-  clip-path: polygon(50% 0, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+  transform-style: preserve-3d;
+  transition: transform 260ms ease-out;
+}
+.graph-face {
+  position: absolute;
+  inset: 0;
+  border: 1px solid #a6f2d6;
+  background: linear-gradient(135deg, #294d79bd, #63c5a895);
+  box-shadow: inset 0 0 1rem #a6f2d63d;
+}
+.graph-face::after {
+  content: "";
+  position: absolute;
+  inset: 25%;
+  border: 1px solid #a6f2d688;
+  transform: rotate(45deg);
+}
+.graph-face-front { transform: translateZ(2.8rem); }
+.graph-face-back { transform: rotateY(180deg) translateZ(2.8rem); }
+.graph-face-left { transform: rotateY(-90deg) translateZ(2.8rem); }
+.graph-face-right { transform: rotateY(90deg) translateZ(2.8rem); }
+.graph-face-top { transform: rotateX(90deg) translateZ(2.8rem); }
+.graph-face-bottom { transform: rotateX(-90deg) translateZ(2.8rem); }
+@media (prefers-reduced-motion: reduce) {
+  .graph-cube { transition: none; }
 }
 .graph-controls { display: flex; align-items: center; justify-content: center; gap: .75rem; color: var(--muted); font-size: .875rem; }
 .graph-controls button {
