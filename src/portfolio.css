@@ -123,3 +123,38 @@ footer { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .4
   .brand span { width: 1.7rem; height: 1.7rem; }
   .header-row { column-gap: .4rem; }
 }
+
+.graph-preview { margin-top: .65rem; }
+.graph-stage {
+  height: clamp(10rem, 18vw, 14rem);
+  overflow: hidden;
+  background: radial-gradient(ellipse at center, #39747555, transparent 67%);
+}
+.graph-stage canvas { cursor: grab; }
+.graph-stage canvas:active { cursor: grabbing; }
+.graph-stage > div[style] { touch-action: pan-y !important; }
+.graph-fallback { display: grid; height: 100%; place-items: center; }
+.graph-fallback span {
+  width: 5.5rem;
+  aspect-ratio: 1;
+  background: conic-gradient(from 28deg, #91e7d5, #295269, #78a9fa, #bef8dd, #91e7d5);
+  clip-path: polygon(50% 0, 94% 25%, 94% 75%, 50% 100%, 6% 75%, 6% 25%);
+}
+.graph-controls { display: flex; align-items: center; justify-content: center; gap: .75rem; color: var(--muted); font-size: .875rem; }
+.graph-controls button {
+  display: grid;
+  place-items: center;
+  min-width: 2.75rem;
+  min-height: 2.75rem;
+  padding: 0;
+  background: #192b40;
+  color: var(--accent);
+  border: 1px solid #456479;
+  border-radius: .6rem;
+  cursor: pointer;
+  font: inherit;
+  font-size: 1.25rem;
+}
+.graph-controls button:hover { background: #27445b; }
+.graph-controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.graph-label { color: var(--muted); font-size: .875rem; }

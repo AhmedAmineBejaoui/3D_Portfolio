@@ -1,5 +1,6 @@
 import { experiences, projects, testimonials } from "./constants";
 import { copy, germanExperience, germanProjects } from "./portfolioCopy";
+import DevoraPreview from "./components/DevoraPreview";
 import hotelImage from "./assets/hotel.png";
 import "./portfolio.css";
 
@@ -51,6 +52,7 @@ function App() {
           <aside className="feature-panel" aria-label={t.feature}>
             <span className="eyebrow">{t.feature}</span>
             <h2>Devora</h2>
+            <DevoraPreview german={isGerman} />
             <div className="pipeline">
               {t.flow.map((step) => <div key={step}><span aria-hidden="true" />{step}</div>)}
             </div>
