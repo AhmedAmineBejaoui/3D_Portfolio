@@ -1,16 +1,15 @@
-import { defineConfig } from 'vite';
-import react from '@vitejs/plugin-react';
-import path from 'path';
-import { fileURLToPath } from 'url';
+import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
+import { fileURLToPath } from "node:url";
 
 export default defineConfig({
   plugins: [react()],
-  resolve: {
-    alias: {
-      '@': path.resolve(path.dirname(fileURLToPath(import.meta.url)), 'src'),
+  build: {
+    rollupOptions: {
+      input: {
+        english: fileURLToPath(new URL("./index.html", import.meta.url)),
+        german: fileURLToPath(new URL("./de/index.html", import.meta.url)),
+      },
     },
-  },
-  optimizeDeps: {
-    include: ['react-parallax-tilt'],
   },
 });
